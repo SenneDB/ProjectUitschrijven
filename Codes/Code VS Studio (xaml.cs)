@@ -1,0 +1,181 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+//seriële communicatie. 
+using System.IO.Ports;
+//Gebruikt om programma's te openen
+using System.Diagnostics;
+//Hierdoor kan je bladeren en een bestand makkelijk selecteren
+using Microsoft.Win32;
+
+namespace Project
+{
+    public partial class MainWindow : Window
+    {
+        SerialPort poort;
+
+        public MainWindow()
+        {
+            InitializeComponent();
+
+            VernieuwPoorten();
+        }
+
+        // Methode om COM-poorten zoeken
+        private void VernieuwPoorten()
+        {
+            //COM-poorten uit lijst verwijderen
+            cmbPorts.Items.Clear();
+
+            //COM-Poorten zoeken en toevoegen aan de combobox
+
+            string[] poorten = SerialPort.GetPortNames();
+
+            foreach (string p in poorten)
+            {
+                cmbPorts.Items.Add(p);
+            }
+        }
+
+        // COM-poorten vernieuwen
+        private void btnRefresh_Click(object sender, RoutedEventArgs e)
+        {
+            VernieuwPoorten();
+        }
+
+        // Verbinden met de Nucleo
+        private void btnConnect_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (poort != null && poort.IsOpen)
+                {
+                    poort.Close();
+                    btnConnect.Content = "Verbinden";
+                    lblStatus.Text = "Niet verbonden";
+                    return;
+                }
+
+                if (cmbPorts.SelectedItem == null)
+                {
+                    MessageBox.Show("Kies eerst een COM-poort.");
+                    return;
+                }
+
+                poort = new SerialPort(
+                    cmbPorts.SelectedItem.ToString(), 9600);
+
+                poort.NewLine = "\n";
+                poort.DataReceived += Poort_DataReceived;
+                poort.Open();
+
+                btnConnect.Content = "Verbreken";
+                lblStatus.Text = "Verbonden met Nucleo";
+            }
+            catch
+            {
+                MessageBox.Show("Verbinding mislukt.");
+            }
+        }
+
+        // Een programma zoeken
+        private void ZoekProgramma(TextBox tekstvak)
+        {
+            OpenFileDialog bestand = new OpenFileDialog();
+
+            
+
+            if (bestand.ShowDialog() == true)
+            {
+                tekstvak.Text = bestand.FileName;
+            }
+        }
+
+        private void btnBrowse1_Click(object sender, RoutedEventArgs e)
+        {
+            ZoekProgramma(txtButton1);
+        }
+
+        private void btnBrowse2_Click(object sender, RoutedEventArgs e)
+        {
+            ZoekProgramma(txtButton2);
+        }
+
+        private void btnBrowse3_Click(object sender, RoutedEventArgs e)
+        {
+            ZoekProgramma(txtButton3);
+        }
+
+        private void btnBrowse4_Click(object sender, RoutedEventArgs e)
+        {
+            ZoekProgramma(txtButton4);
+        }
+
+        // Bericht ontvangen van de Nucleo
+        private void Poort_DataReceived(object sender, SerialDataReceivedEventArgs e)
+        {
+            try
+            {
+                string bericht = poort.ReadLine().Trim();
+
+                Dispatcher.Invoke(() =>
+                {
+                    if (bericht == "BUTTON:1")
+                        OpenProgramma(txtButton1);
+
+                    else if (bericht == "BUTTON:2")
+                        OpenProgramma(txtButton2);
+
+                    else if (bericht == "BUTTON:3")
+                        OpenProgramma(txtButton3);
+
+                    else if (bericht == "BUTTON:4")
+                        OpenProgramma(txtButton4);
+                });
+            }
+            catch
+            {
+                // Fout bij het ontvangen
+            }
+        }
+
+        // Het gekozen programma openen
+        private void OpenProgramma(TextBox tekstvak)
+        {
+            if (tekstvak.Text != "")
+            {
+                try
+                {
+                    Process.Start(tekstvak.Text);
+                }
+                catch
+                {
+                    MessageBox.Show("Programma kon niet geopend worden.");
+                }
+            }
+        }
+
+        // Verbinding afsluiten
+        protected override void OnClosed(EventArgs e)
+        {
+            if (poort != null && poort.IsOpen)
+            {
+                poort.Close();
+            }
+
+            base.OnClosed(e);
+        }
+    }
+}
