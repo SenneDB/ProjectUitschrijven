@@ -25,11 +25,13 @@ namespace Project
     public partial class MainWindow : Window
     {
         SerialPort poort;
+        Macropad macropad = new Macropad();
+
 
         public MainWindow()
         {
             InitializeComponent();
-
+            macropad.ToonNaam();
             VernieuwPoorten();
         }
 
@@ -129,7 +131,7 @@ namespace Project
             try
             {
                 string bericht = poort.ReadLine().Trim();
-
+                //Zonder de dispatcher kan er een fout optreden doordat een achtergroundthread niet de WPF interface kan veranderen
                 Dispatcher.Invoke(() =>
                 {
                     if (bericht == "BUTTON:1")
@@ -167,7 +169,7 @@ namespace Project
             }
         }
 
-        // Verbinding afsluiten
+        // Verbinding afsluiten als je programma afsluit
         protected override void OnClosed(EventArgs e)
         {
             if (poort != null && poort.IsOpen)
@@ -177,5 +179,14 @@ namespace Project
 
             base.OnClosed(e);
         }
+    }
+}
+public class Macropad
+{
+    public string Naam = "Senne's Macropad";
+
+    public void ToonNaam()
+    {
+        MessageBox.Show(Naam);
     }
 }
