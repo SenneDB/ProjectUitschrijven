@@ -1,0 +1,80 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: µVision V5.43.1.0
+Copyright (C) 2025 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: Senne De Backer, Vives, LIC=----
+ 
+Tool Versions:
+Toolchain:       MDK-Lite  Version: 5.43.0.0
+Toolchain Path:  C:\Users\senne\AppData\Local\Keil_v5\ARM\ARMCLANG\Bin
+C Compiler:      ArmClang.exe V6.24
+Assembler:       Armasm.exe V6.24
+Linker/Locator:  ArmLink.exe V6.24
+Library Manager: ArmAr.exe V6.24
+Hex Converter:   FromElf.exe V6.24
+CPU DLL:         SARMCM3.DLL V5.43.0.0
+Dialog DLL:      DARMCM1.DLL V1.19.6.0
+Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.3.1.0
+Dialog DLL:      TARMCM1.DLL V1.14.6.0
+ 
+<h2>Project:</h2>
+C:\Users\senne\Desktop\School\20260922 - Theorie Microcontrollers (4)\Nucleo-F091RC - sjabloon - Copy (5)\sjabloon.uvprojx
+Project File Date:  12/16/2026
+
+<h2>Output:</h2>
+*** Using Compiler 'V6.24', folder: 'C:\Users\senne\AppData\Local\Keil_v5\ARM\ARMCLANG\Bin'
+Rebuild target 'Nucleo-F091RC'
+compiling ad.c...
+main.c(58): error: function definition is not allowed here
+   58 | {
+      | ^
+1 error generated.
+compiling main.c...
+compiling Extra.c...
+compiling leds.c...
+compiling buttons.c...
+usart2.c(74): warning: unused parameter 'f' [-Wunused-parameter]
+   74 | int fputc(int ch, FILE *f)
+      |                         ^
+1 warning generated.
+compiling usart2.c...
+compiling system_stm32f0xx.c...
+assembling startup_stm32f091xc.s...
+".\Objects\sjabloon.axf" - 1 Error(s), 1 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                https://www.keil.com/pack/ARM.CMSIS.6.4.0.pack
+                ARM::CMSIS@6.4.0
+                CMSIS (Common Microcontroller Software Interface Standard)
+   * Component: CORE Version: 6.4.0
+
+Package Vendor: Keil
+                http://www.keil.com/pack/Keil.STM32F0xx_DFP.2.0.0.pack
+                Keil::STM32F0xx_DFP@2.0.0
+                STMicroelectronics STM32F0 Series Device Support, Drivers and Examples
+   * Component: Startup Version: 1.0.0
+
+<h2>Collection of Component include folders:</h2>
+  ./RTE/_Nucleo-F091RC
+  C:/Users/senne/AppData/Local/Arm/Packs/ARM/CMSIS/6.4.0/CMSIS/Core/Include
+  C:/Users/senne/AppData/Local/Arm/Packs/Keil/STM32F0xx_DFP/2.0.0/Drivers/CMSIS/Device/ST/STM32F0xx/Include
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE@6.4.0
+
+   * Component: Keil::Device&Standalone:Startup@1.0.0
+      Source file:   Drivers/CMSIS/Device/ST/STM32F0xx/Source/Templates/arm/startup_stm32f091xc.s
+      Source file:   Drivers/CMSIS/Device/ST/STM32F0xx/Source/Templates/system_stm32f0xx.c
+      Include file:  Drivers/CMSIS/Device/ST/STM32F0xx/Include/stm32f0xx.h
+      Source file:   MDK/Device/Source/ARM/STM32F0xx_OPT.s
+Target not created.
+Build Time Elapsed:  00:00:01
+</pre>
+</body>
+</html>
